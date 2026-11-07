@@ -1,7 +1,7 @@
 const router = require('express').Router();
 const Topic = require('../models/topic');
 router.get('/', (req, res) => res.redirect('/'));
-router.get('/:nick', async (req, res, next) => {
+router.get('/:nick', require('../middlewares/checkAuth'), async (req, res, next) => {
   try {
     const topic = await Topic.findOne({
       nick: req.params.nick
