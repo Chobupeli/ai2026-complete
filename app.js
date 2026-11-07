@@ -41,6 +41,7 @@ app.use((req, res, next) => {
 });
 app.use(require('./middlewares/createMenu'));
 app.locals.authUI = true;
+app.use(require('./middlewares/createUser'));
 app.use('/', require('./routes/index'));
 app.use('/topics', require('./routes/topics'));
 app.use((req, res, next) => {
