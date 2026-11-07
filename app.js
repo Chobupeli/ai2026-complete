@@ -34,6 +34,11 @@ app.use(session({
     mongoUrl: process.env.MONGO_URL || 'mongodb://127.0.0.1:27017/ai2026'
   })
 }));
+app.use((req, res, next) => {
+  req.session.counter = (req.session.counter || 0) + 1;
+  res.locals.counter = req.session.counter;
+  next();
+});
 app.use('/', require('./routes/index'));
 app.use('/topics', require('./routes/topics'));
 app.use((req, res, next) => {
