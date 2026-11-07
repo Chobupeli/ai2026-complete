@@ -17,6 +17,8 @@ app.locals.nav = [];
 app.locals.user = null;
 app.locals.counter = 0;
 app.locals.authUI = false;
+const mongoose = require('mongoose');
+mongoose.connect(process.env.MONGO_URL || 'mongodb://127.0.0.1:27017/ai2026').catch(err => console.error('MongoDB:', err.message));
 app.use('/', require('./routes/index'));
 app.use((req, res, next) => {
   const err = new Error('Страница не найдена');
