@@ -22,6 +22,7 @@ const staticNav = [{
 }];
 router.get('/', (req, res) => {
   res.locals.nav = staticNav;
+  req.session.greeting = 'Hello AI';
   res.render('index', {
     title: 'AI — интерактивный гид',
     home: true

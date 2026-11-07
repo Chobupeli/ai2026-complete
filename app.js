@@ -19,6 +19,17 @@ app.locals.counter = 0;
 app.locals.authUI = false;
 const mongoose = require('mongoose');
 mongoose.connect(process.env.MONGO_URL || 'mongodb://127.0.0.1:27017/ai2026').catch(err => console.error('MongoDB:', err.message));
+const session = require('express-session');
+app.use(session({
+  secret: process.env.SESSION_SECRET || 'ai2026_session_secret',
+  resave: false,
+  saveUninitialized: false,
+  cookie: {
+    httpOnly: true,
+    sameSite: 'lax',
+    maxAge: 3600000
+  }
+}));
 app.use('/', require('./routes/index'));
 app.use('/topics', require('./routes/topics'));
 app.use((req, res, next) => {
