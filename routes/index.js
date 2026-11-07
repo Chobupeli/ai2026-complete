@@ -19,4 +19,11 @@ router.get('/logreg', (req, res) => res.render('logreg', {
   home: false,
   error: null
 }));
+router.post('/logreg', (req, res) => {
+  res.render('logreg', {
+    title: 'Форма принята',
+    home: false,
+    error: 'Форма получена. Вход появится на следующем этапе.'
+  });
+});
 module.exports = router;
