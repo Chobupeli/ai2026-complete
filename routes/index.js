@@ -69,4 +69,11 @@ router.post('/logreg', async (req, res, next) => {
     next(err);
   }
 });
+router.post('/logout', (req, res, next) => {
+  req.session.destroy(err => {
+    if (err) return next(err);
+    res.clearCookie('connect.sid');
+    res.redirect('/');
+  });
+});
 module.exports = router;
