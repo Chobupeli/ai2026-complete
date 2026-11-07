@@ -39,6 +39,7 @@ app.use((req, res, next) => {
   res.locals.counter = req.session.counter;
   next();
 });
+app.use(require('./middlewares/createMenu'));
 app.use('/', require('./routes/index'));
 app.use('/topics', require('./routes/topics'));
 app.use((req, res, next) => {
