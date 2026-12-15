@@ -1,4 +1,5 @@
-module.exports.data = [{
+module.exports.data = [
+  {
     "title": "Компьютерное зрение",
     "nick": "vision",
     "avatar": "/images/topic-vision.svg",

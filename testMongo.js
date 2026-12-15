@@ -1,19 +1,20 @@
 require('dotenv').config();
-const {
-  MongoClient
-} = require('mongodb');
-const client = new MongoClient(process.env.MONGO_URL || 'mongodb://127.0.0.1:27017/ai2026');
+const { MongoClient } = require('mongodb');
+
+const mongoUrl = process.env.MONGO_URL || 'mongodb://127.0.0.1:27017/ai2026';
+const client = new MongoClient(mongoUrl);
+
 async function main() {
   try {
     await client.connect();
-    console.log(await client.db().command({
-      ping: 1
-    }));
+    const res = await client.db().command({ ping: 1 });
+    console.log('MongoDB отвечает:', res);
   } finally {
     await client.close();
   }
 }
-main().catch(e => {
-  console.error(e.message);
+
+main().catch((err) => {
+  console.error(err.message);
   process.exitCode = 1;
 });

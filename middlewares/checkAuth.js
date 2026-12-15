@@ -1,4 +1,6 @@
 module.exports = (req, res, next) => {
-  if (!req.session.userid) return res.redirect('/logreg');
+  if (!req.session || !req.session.userid) {
+    return res.redirect('/logreg');
+  }
   next();
 };

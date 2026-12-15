@@ -1,4 +1,9 @@
-<% layout('layout/page') -%><section class="project-page">
-  <h1><%= message %></h1><a href="/">На главную</a><% if(error.stack){ %>
-  <pre><%= error.stack %></pre><% } %>
+<% layout('layout/page') -%>
+
+<section class="project-page">
+  <h1><%= message %></h1>
+  <p><a href="/">На главную</a></p>
+  <% if (error && error.stack) { %>
+    <pre><%= error.stack %></pre>
+  <% } %>
 </section>
